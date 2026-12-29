@@ -13,6 +13,28 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Mirror all output to a log file. GitHub hides Actions logs behind
+# sign-in, but workflow-command annotations are public, so on failure
+# the last log lines are re-emitted as ::error:: annotations that are
+# visible on the run page without an account.
+LOG="build-output.log"
+: > "$LOG"
+exec > >(tee -a "$LOG") 2>&1
+on_exit() {
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    sleep 1
+    tail_lines=$(tail -n 30 "$LOG" || true)
+    echo "::error::build-ipa.sh failed with exit code $rc; last log lines follow"
+    printf '%s\n' "$tail_lines" | while IFS= read -r line; do
+      esc=$(printf '%s' "$line" | sed 's/%/%25/g; s/\r/%0D/g')
+      echo "::error::$esc"
+    done
+  fi
+}
+trap on_exit EXIT
+set -x
+
 WEB="FrikeMid/Resources/Web"
 rm -rf FrikeMid/Resources
 mkdir -p "$WEB"

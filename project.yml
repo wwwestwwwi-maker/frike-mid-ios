@@ -3,7 +3,7 @@ options:
   bundleIdPrefix: com.frikemid
   createIntermediateGroups: true
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "17.0"
 
 targets:
   FrikeMid:

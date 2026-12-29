@@ -63,9 +63,6 @@ final class GameViewController: UIViewController {
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.showsVerticalScrollIndicator = false
         webView.scrollView.showsHorizontalScrollIndicator = false
-        if let agent = webView.value(forKey: "userAgent") as? String {
-            webView.customUserAgent = agent + " FrikeMid-iOS/1.2"
-        }
         view.addSubview(webView)
 
         loadGame()
@@ -157,7 +154,7 @@ extension GameViewController: WKScriptMessageHandler {
                              headersJSON: String, payload: String) {
         func reply(status: Int, text: String) {
             DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
+                guard let self = self else { return }
                 let js = "window.FKcb&&FKcb(\(BridgeScript.jsonLiteral(id)),\(status),\(BridgeScript.jsonLiteral(text)))"
                 self.webView.evaluateJavaScript(js, completionHandler: nil)
             }
