@@ -264,7 +264,7 @@ extension GameViewController: WKNavigationDelegate, WKUIDelegate {
 // MARK: - Serving the bundled game files
 
 final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
-    private let webRoot: URL? = Bundle.main.resourceURL?.appendingPathComponent("Web", isDirectory: true)
+    private let webRoot: URL? = Bundle.main.resourceURL?.appendingPathComponent("Resources/Web", isDirectory: true)
 
     func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
         guard let url = urlSchemeTask.request.url, let webRoot else {

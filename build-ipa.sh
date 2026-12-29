@@ -21,6 +21,7 @@ LOG="build-output.log"
 : > "$LOG"
 exec > >(tee -a "$LOG") 2>&1
 on_exit() {
+  set +x
   rc=$?
   if [ "$rc" -ne 0 ]; then
     sleep 1
@@ -116,11 +117,11 @@ xcodebuild -project FrikeMid.xcodeproj \
 
 APP="build/Build/Products/Release-iphoneos/FrikeMid.app"
 test -d "$APP"
-test -f "$APP/Web/index.html"
-test -f "$APP/Web/js/brain-weights.js"
-test -f "$APP/Web/js/main.js"
-bundle_js=$(find "$APP/Web/js" -name '*.js' -type f | wc -l | tr -d ' ')
-bundle_ph=$(find "$APP/Web/ph" -name '*.webp' -type f | wc -l | tr -d ' ')
+test -f "$APP/Resources/Web/index.html"
+test -f "$APP/Resources/Web/js/brain-weights.js"
+test -f "$APP/Resources/Web/js/main.js"
+bundle_js=$(find "$APP/Resources/Web/js" -name '*.js' -type f | wc -l | tr -d ' ')
+bundle_ph=$(find "$APP/Resources/Web/ph" -name '*.webp' -type f | wc -l | tr -d ' ')
 echo "In bundle: js=$bundle_js phone-photos=$bundle_ph"
 test "$bundle_js" -eq 21
 test "$bundle_ph" -eq 131
