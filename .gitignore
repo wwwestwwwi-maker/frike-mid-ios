@@ -1,0 +1,8 @@
+build/
+Payload/
+*.ipa
+FrikeMid.xcodeproj/
+FrikeMid/Resources/
+FrikeMid/Assets.xcassets/
+AppIcon.png
+AppIcon-decoded.png
